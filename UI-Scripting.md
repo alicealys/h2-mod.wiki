@@ -1,7 +1,7 @@
 # Introduction
 
-This is the documentation for H2-MOD's ui scripting API  
-The API is in some ways similar to [IW6x](https://github.com/XLabsProject/iw6x-client)' Scripting API so if anything isn't clear enough you can check out [their wiki](https://github.com/XLabsProject/iw6x-client/wiki/Scripting)
+This is the documentation for H2-Mod's ui scripting API  
+The API is in some ways similar to [IW6x](https://github.com/XLabsProject/iw6x-client)' scripting API so if anything isn't clear enough you can check out [their wiki](https://github.com/XLabsProject/iw6x-client/wiki/Scripting)
 
 # Example
 This example script creates a text box that can be dragged across the screen using the mouse cursor:
