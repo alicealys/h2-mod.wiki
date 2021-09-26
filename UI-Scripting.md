@@ -9,7 +9,7 @@ This example script creates a text box that can be dragged across the screen usi
 `./ui_scripts/test/__init__.lua`
 
 ```lua
-local menu = game:newmenu("my_awesome_menu")
+local menu = game:newmenuoverlay("my_awesome_menu", "main_campaign")
 menu.cursor = true
 
 local text = element:new()
@@ -67,7 +67,6 @@ end)
 
 menu:addchild(text)
 menu:addchild(cursor)
-menu:open()
 ```
 
 # File structure
