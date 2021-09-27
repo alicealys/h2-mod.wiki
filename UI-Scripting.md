@@ -271,6 +271,7 @@ Global functions can be executed through the 'game' object
 | *int* getdvarint(*string* name) | Gets a dvar as an integer |
 | *float* getdvarfloat(*string* name) | Gets a dvar a float |
 | *void* setdvar(*string* name, *string* value) | Sets a dvar value |
+| *void* playsound(*string* sound) | Plays a sound |
 | *table* getwindowsize() | Returns the game's window size |
 | *void* playmenuvideo(*string* video) | Sets the background cinematic for the main menu |
 | *mixed* call(*string* function, *mixed* args) | Calls a game's built-int LUI function |
