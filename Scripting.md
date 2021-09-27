@@ -67,6 +67,18 @@ for i = 1, #ents do
 end
 ```
 
+If the array is associative you can get the list of its keys using the `getkeys` method:
+
+```lua
+local _end = player:getplayerangles():toforward() * 10000000
+local trace = game:bullettrace(player:geteye(), _end, true, player)
+local keys = trace.getkeys()
+
+for i = 1, #keys do
+    print(keys[i], trace[keys[i]])
+end
+```
+
 ## Structs
 
 ### Finding struct field IDs
