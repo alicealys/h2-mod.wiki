@@ -5,7 +5,7 @@ This documentation is complementary to [IW6x](https://github.com/XLabsProject/iw
 
 # Example script
 
-Because this is singleplayer there are no notifies like "connected" or "spawned_player" like there are in multiplayer, instead all scripts are loaded once the player has spawned and is accessible through the global `player` variable:
+Because this is singleplayer there are no notifies like "connected" or "spawned_player" like there are in multiplayer, instead all scripts are loaded once the player has spawned which is accessible through the global `player` variable:
 
 ```lua
 -- Script loaded and player spawned
@@ -16,7 +16,7 @@ game:ontimeout(function()
 end, 0)
 ```
 
-Note that the player spawns as soon as the map loads but not after the loading screen cinematic ends so your script will start even if you are stil "in-game".  
+Note that the player spawns as soon as the map loads but not after the loading screen cinematic ends so your script will start even if you aren’t yet "in-game".  
 To fix this wait for another server frame before running your code:
 
 ```lua
