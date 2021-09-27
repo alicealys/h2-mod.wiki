@@ -69,6 +69,8 @@ end
 
 ## Structs
 
+### Finding struct field ids
+
 GSC structs are also supported similarly as the arrays. The difference is that struct fields are accessed not using the field name but using the field name's string id which is created at compile time, so if you wanted to access a specific field of a struct you would first need to find that its id by looking at the game's decompiled gsc scripts which you can find [here](https://github.com/fedddddd/h2-dump).  
 The same goes for function names and GSC script file names.
 Example:
@@ -120,6 +122,8 @@ level._ID10497 = 0.75; // id for 'destructible_badplace_radius_multiplier' is 10
 level._ID10527 = 1.75; // id for 'destructible_health_drain_amount_multiplier' is 10527
 ```
 
+### Setting struct fields
+
 So if you wanted to change `level.friendly_baseaccuracy` in lua you would have to do this:
 ```lua
 level.struct[49010] = 1.0
@@ -134,6 +138,8 @@ Note that [gsc-tool](https://github.com/xensik/gsc-tool) does not contain built-
 Note: you cannot create new struct fields but only modify or read existing ones, same thing for arrays
 
 ## Functions
+
+### Executing functions
 
 It is also possible to call functions that are defined inside of the game's GSC scripts using the `game:scriptcall(file, name, entity, ...args)` function.  
 Example:
@@ -183,6 +189,8 @@ for i = 1, #ents do
 end
 ```
 
+### Function detours
+
 There may still be other things that prevent you from creating your awesome gamemode, for example, enabling `beautiful_corner` deletes all of the enemy spawners which can make spawning enemies difficult. To prevent this you can use the `game:detour` function:
 
 ```lua
@@ -193,4 +201,6 @@ _ID44261_hook = game:detour("_ID43797", "_ID44261", function() end)
 
 -- Disable hook
 _ID44261_hook.disable()
+-- Enable hook
+_ID44261_hook.enable()
 ```
