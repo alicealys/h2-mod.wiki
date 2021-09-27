@@ -158,7 +158,7 @@ Elements are added to a menu and can be used to render text or images on the scr
 | --- | --- |
 | *listener* onnotify(*string* event, *function* callback | Adds an event listener to the element |
 | *listener* onnotify(*string* event, *function* callback | Adds a volatile event listener to the element |
-| *void* notify(*string* event, *(string\|int)* ...args | Dispatches an event on the element |
+| *void* notify(*string* event, *(string\|int)* ...args) | Dispatches an event on the element |
 | *void* setvertalign(*string* align) | Set the text vertical alignment |
 | *void* sethorzalign(*string* align) | Set the text horizontal alignment |
 | *void* setrect(*float* x, *float* y, *float* w, *float* h) | Set the x, y coordinates and width and height |
@@ -265,7 +265,7 @@ Global functions can be executed through the 'game' object
 | *listener* oninterval(*function* callback, int milliseconds) | Executes the callback every time the specified amount of time passes |
 | *listener* onnotify(*string* event, *function* callback) | Add a global event listener |
 | *listener* onnotifyonce(*string* event, *function* callback) | Add a volatile global event listener |
-| *listener* notify(*string* event, *(string\|int)* ...args | Dispatch a global event |
+| *listener* notify(*string* event, *(string\|int)* ...args) | Dispatch a global event |
 | *bool* isingame() | Returns true if in game |
 | *string* getdvar(*string* name) | Gets a dvar as a string |
 | *int* getdvarint(*string* name) | Gets a dvar as an integer |
