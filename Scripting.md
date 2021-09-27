@@ -161,8 +161,7 @@ Example:
 game:scriptcall("maps/favela_escape", "main", level)
 ```
 
-You can also get an array of functions that a
-re included in a GSC script:
+You can also get an array of functions that are included in a GSC script:
 
 ```lua
 local functions = game:getfunctions("maps/favela_escape")
@@ -195,7 +194,7 @@ It may still be necessary to remove certain elements from the map like triggers 
 -- This will delete all of the map's triggers
 local ents = game:getentarray()
 for i = 1, #ents do
-    if (ents[i].classname and ents[i].classname:match("trigger") then
+    if (ents[i].classname and ents[i].classname:match("trigger")) then
         ents[i]:delete()
     end
 end
