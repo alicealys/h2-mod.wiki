@@ -126,6 +126,28 @@ It can be of two types:
    -- [...]
    ```
 
+Menus can also have the mouse cursor enabled by setting `menu.cursor = true`.  
+Note that the actual cursor image isn't rendered by default so you have to create your own cursor element as such:
+
+```lua
+local cursor = element:new()
+cursor:setrect(mouse.x - 46, mouse.y - 40, 98, 98)
+cursor:setmaterial("ui_cursor")
+cursor:setbackcolor(1, 1, 1, 1)
+
+game:onnotify("mousemove", function(x, y)
+    cursor:setrect(x - 46, y - 40, 98, 98)
+
+    if (mousedown) then
+        local x = math.max(0, math.min(1920, x + offset.x, 1920 - text.w))
+        local y = math.max(0, math.min(1080, y + offset.y, 1080 - text.h))
+
+        text.x = x
+        text.y = y
+    end
+end)
+```
+
 ### Menu methods
 
 | Name | Description |
@@ -150,7 +172,18 @@ It can be of two types:
 
 ## Element
 
-Elements are added to a menu and can be used to render text or images on the screen.
+Elements are added to a menu and can be used to render text or images on the screen.  
+Elements have 4 main properties: x, y coordinates and width and height.
+All of these (including other properties like the border width) are relative to the screen size so they will look the same regardless of the screen size.  
+The maximum x and y values are `1920` and `1080` respectively.  
+Example:
+
+```lua
+-- This will cover the entire screen regardless of the actual window size
+local el = element:new()
+el:setrect(0, 0, 1920, 1080)
+el:setbackcolor(0, 0, 0, 1)
+```
 
 ### Element methods
 
@@ -217,23 +250,49 @@ el.my_attribute = "attribute1"
 
 UI events are dispatched globally or on targeted (when the cursor is on top of an element) elements whenever the user clicks, presses keys or moves the mouse.
 
-| Name | Arguments | Description |
-| --- | --- | --- |
-| mousemove | *float* x, *float* y | Fired when the mouse moves |
-| mouseover | - | Fired on an element when the mouse moves on its rect |
-| mouseenter | - | Fired on an element when the mouse enters its rect |
-| mouseleave | - | Fired on an element when the mouse leaves its rect |
-| click | *float* x, *float* y | Fired when the left mouse button is pressed and released |
-| mousedown | *float* x, *float* y | Fired when the left mouse button is pressed |
-| mouseup | *float* x, *float* y | Fired when the left mouse button is released |
-| rightclick | *float* x, *float* y | Fired when the right mouse button is pressed and released |
-| rightmousedown | *float* x, *float* y | Fired when the right mouse button is pressed |
-| rightmouseup | *float* x, *float* y | Fired when the right mouse button is released |
-| scrollup | *float* x, *float* y | Fired when the mouse wheel is scrolled up |
-| scrolldown | *float* x, *float* y | Fired when the mouse wheel is scrolled down |
-| keydown | *int* keynum | Fired when a key is pressed |
-| keyup | *int* keynum | Fired when a key is released |
-| keypress | *string* key | Fired when a printable key is typed |
+| Name | Arguments | Targets | Description |
+| --- | --- | --- | --- |
+| mousemove | *float* x, *float* y | *element* | Fired when the mouse moves |
+| mouseover | - | *element* | Fired on an element when the mouse moves on its rect |
+| mouseenter | - | *element* | Fired on an element when the mouse enters its rect |
+| mouseleave | - | *element* | Fired on an element when the mouse leaves its rect |
+| click | *float* x, *float* y | *global*, *element* | Fired when the left mouse button is pressed and released |
+| mousedown | *float* x, *float* y | *global*, *element* | Fired when the left mouse button is pressed |
+| mouseup | *float* x, *float* y | *global*, *element* | Fired when the left mouse button is released |
+| rightclick | *float* x, *float* y | *global*, *element* | Fired when the right mouse button is pressed and released |
+| rightmousedown | *float* x, *float* y | *global*, *element* | Fired when the right mouse button is pressed |
+| rightmouseup | *float* x, *float* y | *global*, *element* | Fired when the right mouse button is released |
+| scrollup | *float* x, *float* y | *global*, *element* | Fired when the mouse wheel is scrolled up |
+| scrolldown | *float* x, *float* y | *global*, *element* | Fired when the mouse wheel is scrolled down |
+| keydown | *int* keynum | *global* | Fired when a key is pressed |
+| keyup | *int* keynum | *global* |Fired when a key is released |
+| keypress | *string* key | *global* |Fired when a printable key is typed |
+
+Example
+
+```lua
+local mymenu = game:newmenu("my_menu")
+mymenu.cursor = true
+
+local el = element:new()
+el:setrect(100, 100, 100, 100)
+el:setbackcolor(1, 1, 1, 0.3)
+el:onnotify("click", function()
+    print("element clicked!")
+end)
+
+mymenu:addchild(el)
+game:ontimeout(function()
+    mymenu:open()
+end, 0)
+```
+
+```lua
+-- Global event
+game:onnotify("mousemove", function(x, y)
+    print(x, y)
+end)
+```
 
 # Commands
 
