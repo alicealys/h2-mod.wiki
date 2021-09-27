@@ -157,7 +157,8 @@ It is also possible to call functions that are defined inside of the game's GSC 
 Example:
 
 ```lua
--- 'main' is a known name so you don't need to use '_ID616' but for other names you must use the '_ID<id>' you find in decompiled scripts.
+-- 'main' is a known name so you don't need to use '_ID616' but for other 
+-- names you must use the '_ID<id>' you find in decompiled scripts.
 game:scriptcall("maps/favela_escape", "main", level)
 ```
 
@@ -205,10 +206,9 @@ end
 There may still be other things that prevent you from creating your awesome gamemode, for example, enabling `beautiful_corner` deletes all of the enemy spawners which can make spawning enemies difficult. To prevent this you can use the `game:detour` function:
 
 ```lua
-local _ID44261_hook = nil
 -- In file '_ID43797' at function '_ID44261'
 -- This will replace the funciton that deletes spawners with an empty function that does nothing instead
-_ID44261_hook = game:detour("_ID43797", "_ID44261", function() end)
+local _ID44261_hook = game:detour("_ID43797", "_ID44261", function() end)
 
 -- Disable hook
 _ID44261_hook.disable()
