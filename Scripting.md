@@ -183,8 +183,14 @@ for i = 1, #ents do
 end
 ```
 
-There may still be other things that prevent you from creating your awesome gamemode, for example, enabling `beautiful_corner` deletes all of the enemy spawners which can make spawning enemies difficult. To prevent this you can use the `game:detour` function
+There may still be other things that prevent you from creating your awesome gamemode, for example, enabling `beautiful_corner` deletes all of the enemy spawners which can make spawning enemies difficult. To prevent this you can use the `game:detour` function:
 
 ```lua
+local _ID44261_hook = nil
+-- In file '_ID43797' at function '_ID44261'
+-- This will replace the funciton that deletes spawners with an empty function that does nothing instead
+_ID44261_hook = game:detour("_ID43797", "_ID44261", function() end)
 
+-- Disable hook
+_ID44261_hook.disable()
 ```
