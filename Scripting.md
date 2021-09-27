@@ -188,7 +188,7 @@ game:setdvar("beautiful_corner", 1)
 -- [...]
 ```
 
-It may still be necessary to remove certain elements from the map like triggers that will trigger even if the mission isn't 'running':
+It may still be necessary to remove certain elements from the map like triggers that will trigger even if the mission isn't "running":
 
 ```lua
 -- This will delete all of the map's triggers
