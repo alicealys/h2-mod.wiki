@@ -70,7 +70,7 @@ menu:addchild(cursor)
 ```
 
 # File structure
-All scripts need to be placed in the `./scripts` folder in your Call of Duty: Ghosts installation folder.  
+All scripts need to be placed in the `./scripts` folder in your Call of Duty Modern Warfare 2 Campaign Remastered installation folder.  
 You will need to create a folder for your script, for example `my_script`. The main entrypoint is always the `__init__.lua` file in there.
 
 The structure should be like this:
