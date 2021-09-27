@@ -58,3 +58,27 @@ end)
 
 ## Arrays
 
+Arrays are supported and can be accessed similarly to GSC:
+```lua
+local ents = game:getentarray()
+
+for i = 1, #ents do
+    print(ents[i])
+end
+```
+
+## Structs
+
+GSC structs are also supported similarly as the arrays. The difference is that struct fields are accessed not using the field name but using the field name's string id which is created at compile time, so if you wanted to access a specific field of a struct you would first need to find that its id by looking at the game's decompiled gsc scripts which you can find [here](https://github.com/fedddddd/h2-dump).  
+Example:
+
+In `maps/favela_escape.gsc` the first function we find is 
+
+
+
+To get an entity's struct you can use the `getstruct` method or the `struct` field:
+```lua
+player.struct.inGracePeriod = 10000
+```
+
+Note: you cannot create new struct fields but only modify or read existing ones, same thing for arrays
