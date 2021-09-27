@@ -132,7 +132,7 @@ It can be of two types:
 | --- | --- |
 | *listener* onnotify(*string* event, *function* callback) | Adds an event listener to the menu |
 | *listener* onnotifyonce(*string* event, *function* callback) | Adds a volatile event listener to the menu |
-| *void* notify(*string* event, *(string|int)* ...args) | Dispatches an event on the menu |
+| *void* notify(*string* event, *(string\|int)* ...args) | Dispatches an event on the menu |
 | *void* addchild(*element* element) | Adds an element to the menu |
 | *void* open() | Opens the menu |
 | *void* close() | Closes the menu |
