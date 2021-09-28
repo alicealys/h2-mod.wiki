@@ -374,6 +374,27 @@ game:PlaySound("h1_ui_menu_back")
 Here is a complete list of all the game's LUI functions grouped by category.  
 Note that the functions of the **Game** category only exist when in game
 
+## Global
+
+* ConstructLUIElement
+* DebugPrint
+* Rotate
+* Zoom
+* UndoLastTransformation
+* RegisterMaterial
+* RegisterAndCacheMaterial
+* RegisterFont
+* ProjectRootCoordinate
+* GetMaterialDimensions
+* GetHtmlDimensions
+* GetTextDimensions
+* GetTextDimensions2
+* DrawRectangle
+* DrawText
+* SaveBlur
+* GetFontPixelHeight
+* SetHudMotionEntity
+
 ## Engine
 
 * OpenOldMenu
