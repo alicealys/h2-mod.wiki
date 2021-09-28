@@ -360,9 +360,9 @@ player:setvelocity(player:getvelocity() + vector:new(0, 0, 1000))
 
 # Built-in function list
 
-It is also possible to call the game's built-in LUI functions.
-
+It is also possible to call the game's built-in LUI functions.  
 Example:
+
 ```lua
 game:playsound("h1_ui_menu_back")
 -- or
