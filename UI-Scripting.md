@@ -358,6 +358,54 @@ player:setvelocity(player:getvelocity() + vector:new(0, 0, 1000))
 -- [...]
 ```
 
+# Interacting with the HKS VM
+
+You can call any of the functions/methods used in the game's LUI scripts (which you can find [here](https://github.com/fedddddd/h2-dump/tree/main/ui/lui) either through the `luiglobals` object (which contains all of the global objects of the HKS VM) or through the exposed `LUI`, `Engine`, `Game`, `CoD` objects.  
+Alternatively you can expose every member of `luiglobals` globally using this small piece of code:
+
+```lua
+setmetatable(_G, {
+    __index = function(t, k)
+        return rawget(_G, k) or luiglobals[k]
+    end
+})
+```
+
+By doing this you can basically copy and paste the decompiled LUI scripts and they will work just fine.  
+Example:
+
+```lua
+function mymenu(a1)
+    local menu = LUI.MenuTemplate.new(a1, {
+        menu_title = "MY AWESOME MENU",
+        exclusiveController = 0,
+        menu_width = 240,
+        menu_top_indent = LUI.MenuTemplate.spMenuOffset,
+        showTopRightSmallBar = true
+    })
+    
+    local button = menu:AddButton("BUTTON NAME", function()
+        print("Button clicked")
+    end, nil, true, nil, {
+        desc_text = "BUTTON DESCRIPTION"
+    })
+
+    menu:AddBackButton(function(menu)
+        Engine.PlaySound(CoD.SFX.MenuBack)
+	LUI.FlowManager.RequestLeaveMenu(menu)
+    end)
+
+    LUI.Options.InitScrollingList(menu.list, nil)
+    menu.optionTextInfo = LUI.Options.AddOptionTextInfo(menu)
+
+    return menu
+end
+
+LUI.MenuBuilder.m_types_build["my_awesome_menu"] = mymenu
+```
+
+Executing `lui_open my_awesome_menu` will open the menu.
+
 # Built-in function list
 
 It is also possible to call the game's built-in LUI functions.  
