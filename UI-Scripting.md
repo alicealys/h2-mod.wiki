@@ -3,72 +3,6 @@
 This is the documentation for H2-Mod's UI scripting API  
 The API is in some ways similar to [IW6x](https://github.com/XLabsProject/iw6x-client)' scripting API so if anything isn't clear enough you can check out [their wiki](https://github.com/XLabsProject/iw6x-client/wiki/Scripting)
 
-# Example
-This example script creates a text box that can be dragged across the screen using the mouse cursor:
-
-`./ui_scripts/test/__init__.lua`
-
-```lua
-local menu = game:newmenuoverlay("my_awesome_menu", "main_campaign")
-menu.cursor = true
-
-local text = element:new()
-text:setrect(100, 100, 200, 50)
-text:setborderwidth(1)
-text:setbordercolor(0.5, 0.5, 0.5, 1)
-text:settext("Hello world!")
-text:sethorzalign("center")
-text:setfont("bank", 24)
-text:settextoffset(0, -3)
-text:setvertalign("center")
-text:setbackcolor(0, 0, 0, 0.5)
-
-local mousedown = false
-local offset = {x = 0, y = 0}
-text:onnotify("mousedown", function(x, y)
-    mousedown = true
-    offset.x = text.x - x
-    offset.y = text.y - y
-end)
-
-text:onnotify("mouseenter", function()
-    text:animate("text_hover", {
-        bordercolor = {r = 1, g = 1, b = 1, a = 1}
-    }, 50)
-end)
-
-text:onnotify("mouseleave", function()
-    text:animate("text_hover", {
-        bordercolor = {r = 0.5, g = 0.5, b = 0.5, a = 1}
-    }, 50)
-end)
-
-text:onnotify("mouseup", function(x, y)
-    mousedown = false
-end)
-
-local mouse = game:getmouseposition()
-local cursor = element:new()
-cursor:setrect(mouse.x - 46, mouse.y - 40, 98, 98)
-cursor:setmaterial("ui_cursor")
-cursor:setbackcolor(1, 1, 1, 1)
-
-game:onnotify("mousemove", function(x, y)
-    cursor:setrect(x - 46, y - 40, 98, 98)
-
-    if (mousedown) then
-        local x = math.max(0, math.min(1920, x + offset.x, 1920 - text.w))
-        local y = math.max(0, math.min(1080, y + offset.y, 1080 - text.h))
-
-        text.x = x
-        text.y = y
-    end
-end)
-
-menu:addchild(text)
-menu:addchild(cursor)
-```
-
 # File structure
 All scripts need to be placed in the `./scripts` folder in your Call of Duty Modern Warfare 2 Campaign Remastered installation folder.  
 You will need to create a folder for your script, for example `my_script`. The main entrypoint is always the `__init__.lua` file in there.
@@ -95,212 +29,25 @@ include("other_script")
 -- [...]
 ```
 
-# Types
-
-There are two main types:
-
-## Menu
-
-A menu contains the elements that are rendered on the screen.
-It can be of two types:
-* **Default**
-
-   Default menu, has a name and can be opened either using the `menu:open` method or `game:openmenu` function.  
-   It can also be opened through the console by executing `openluamenu <name>`  
-   Example:
-
-   ```lua
-   local menu = game:newmenu("my_awesome_menu")
-
-   -- [...]
-
-* **Overlay** 
-
-   An overlay menu is only rendered when one of the game's menu's is visible.  
-   Example:
-
-   ```lua
-   -- Creates a menu called "campaign_menu_overlay" that is rendered when the game's "menu_campaign" menu is visible
-   local menu = game:newmenuoverlay("campaign_menu_overlay", "main_campaign")
-
-   -- [...]
-   ```
-
-Menus can also have the mouse cursor enabled by setting `menu.cursor = true`.  
-Note that the actual cursor image isn't rendered by default so you have to create your own cursor element as such:
-
-```lua
-local cursor = element:new()
-cursor:setrect(mouse.x - 46, mouse.y - 40, 98, 98)
-cursor:setmaterial("ui_cursor")
-cursor:setbackcolor(1, 1, 1, 1)
-
-game:onnotify("mousemove", function(x, y)
-    cursor:setrect(x - 46, y - 40, 98, 98)
-
-    if (mousedown) then
-        local x = math.max(0, math.min(1920, x + offset.x, 1920 - text.w))
-        local y = math.max(0, math.min(1080, y + offset.y, 1080 - text.h))
-
-        text.x = x
-        text.y = y
-    end
-end)
-```
-
-### Menu methods
-
-| Name | Description |
-| --- | --- |
-| *listener* onnotify(*string* event, *function* callback) | Adds an event listener to the menu |
-| *listener* onnotifyonce(*string* event, *function* callback) | Adds a volatile event listener to the menu |
-| *void* notify(*string* event, *(string\|int)* ...args) | Dispatches an event on the menu |
-| *void* addchild(*element* element) | Adds an element to the menu |
-| *void* open() | Opens the menu |
-| *void* close() | Closes the menu |
-| *bool* isopen() | Returns true if the menu is open |
-| *table* getelement(*string* value, *string* attribute) | Gets the first menu's element that matches the attribute value |
-| *table* getelements(*string* value, *string* attribute) | Gets all the elements that match the attribute value |
-
-### Menu fields
-
-| Name | Description |
-| --- | --- |
-| *bool* cursor | Whether to enable the cursor when the menu is open |
-| *bool* hidden | Hide the menu even if it's open |
-| *bool* ignoreevents | Ignore UI events dispatched on the menu |
-
-## Element
-
-Elements are added to a menu and can be used to render text or images on the screen.  
-Elements have 4 main properties: x, y coordinates and width and height.
-All of these (including other properties like the border width) are relative to the screen size so they will look the same regardless of the screen size.  
-The maximum x and y values are `1920` and `1080` respectively.  
-Example:
-
-```lua
--- This will cover the entire screen regardless of the actual window size
-local el = element:new()
-el:setrect(0, 0, 1920, 1080)
-el:setbackcolor(0, 0, 0, 1)
-```
-
-### Element methods
-
-| Name | Description |
-| --- | --- |
-| *listener* onnotify(*string* event, *function* callback | Adds an event listener to the element |
-| *listener* onnotify(*string* event, *function* callback | Adds a volatile event listener to the element |
-| *void* notify(*string* event, *(string\|int)* ...args) | Dispatches an event on the element |
-| *void* setvertalign(*string* align) | Set the text vertical alignment |
-| *void* sethorzalign(*string* align) | Set the text horizontal alignment |
-| *void* setrect(*float* x, *float* y, *float* w, *float* h) | Set the x, y coordinates and width and height |
-| *void* setfont(*string* font[, *int* size]) | Set the font and fontsize |
-| *void* settext(*string* text) | Set the text |
-| *void* setmaterial(*string* material) | Set the background material (image) |
-| *void* setcolor(*float* r, *float* g, *float* b, *float* a) | Set the text's color (rgba from 0 to 1) |
-| *void* setsecondcolor(*float* r, *float* g, *float* b, *float* a) | Set the text's second color to create a gradient |
-| *void* setglowcolor(*float* r, *float* g, *float* b, *float* a) | Set the text's glow color |
-| *void* setbackcolor(*float* r, *float* g, *float* b, *float* a) | Set the background material's color |
-| *void* setbordercolor(*float* r, *float* g, *float* b, *float* a) | Set the border's color |
-| *void* setborderwidth(*float* top[, *float* right[, *float* bottom[, *float* left]]]) | Set the border's width |
-| *void* settextoffset(*float* x, *float* y) | Set the text's x and y offset |
-| *void* setscale(*float* x, *float* y) | Set the text's x and y scale |
-| *void* setrotation(*float* rotation) | Set the text's rotation |
-| *void* setstyle(*int* style) | Set the text's style |
-| *void* setslice(*float* startx, *float* starty, *float* endx, *float* endy) | Set the backgroud material's slice (values from 0 to 1) |
-| *table* getrect() | Gets the element's x, y, width and height as a table |
-| *void* animate(*string* name, *table* state, *int* milliseconds) | Change the element's fields over time |
-| *void* cancelanimations(*string* name) | Cancels all the element's animations with the given name |
-
-### Element fields
-
-| Name | Description |
-| --- | --- |
-| *float* x | x coordinate |
-| *float* y | y coordinate |
-| *float* w | width |
-| *float* h | height |
-| *float* scalex | Text x scale |
-| *float* scaley | Text y scale |
-| *float* rotation | Text rotation |
-| *int* style | Text style |
-| *table* color | Text color (table with r, g, b, a fields) |
-| *table* secondcolor | Text second color |
-| *bool* usegradient | Whether to use the second color to create a gradient |
-| *table* glowcolor | Text glow color |
-| *table* backcolor | Text background color |
-| *table* bordercolor | Text border color |
-| *table* borderwidth | Text borderwidth (table with top, right, bottom, left fields) |
-| *string* font | Text font |
-| *int* fontsize | Text font size |
-| *bool* hidden | Whether to hide the element |
-
-### Element attributes
-
-You can add custom attributes to an element to distinguish or categorize them:
-
-```lua
-local el = element:new()
-
-el.my_attribute = "attribute1"
-```
-
 # UI Events
 
-UI events are dispatched globally or on targeted (when the cursor is on top of an element) elements whenever the user clicks, presses keys or moves the mouse.
+You can listen to UI events like this:
 
 | Name | Arguments | Targets | Description |
 | --- | --- | --- | --- |
-| mousemove | *float* x, *float* y | *element* | Fired when the mouse moves |
-| mouseover | - | *element* | Fired on an element when the mouse moves on its rect |
-| mouseenter | - | *element* | Fired on an element when the mouse enters its rect |
-| mouseleave | - | *element* | Fired on an element when the mouse leaves its rect |
-| click | *float* x, *float* y | *global*, *element* | Fired when the left mouse button is pressed and released |
-| mousedown | *float* x, *float* y | *global*, *element* | Fired when the left mouse button is pressed |
-| mouseup | *float* x, *float* y | *global*, *element* | Fired when the left mouse button is released |
-| rightclick | *float* x, *float* y | *global*, *element* | Fired when the right mouse button is pressed and released |
-| rightmousedown | *float* x, *float* y | *global*, *element* | Fired when the right mouse button is pressed |
-| rightmouseup | *float* x, *float* y | *global*, *element* | Fired when the right mouse button is released |
-| scrollup | *float* x, *float* y | *global*, *element* | Fired when the mouse wheel is scrolled up |
-| scrolldown | *float* x, *float* y | *global*, *element* | Fired when the mouse wheel is scrolled down |
-| keydown | *int* keynum | *global* | Fired when a key is pressed |
-| keyup | *int* keynum | *global* |Fired when a key is released |
-| keypress | *string* key | *global* |Fired when a printable key is typed |
+| keydown | *int* keynum | Fired when a key is pressed |
+| keyup | *int* keynum | Fired when a key is released |
+| keypress | *string* key |Fired when a printable key is typed |
+| http_request_done | *int* id, *bool* valid, *string* data | Fired when an http request is done |
+| http_request_progress | *int* id, *int* progress, *int* total | Fired every 100ms for an http request |
 
 Example
 
 ```lua
-local mymenu = game:newmenu("my_menu")
-mymenu.cursor = true
-
-local el = element:new()
-el:setrect(100, 100, 100, 100)
-el:setbackcolor(1, 1, 1, 0.3)
-el:onnotify("click", function()
-    print("element clicked!")
-end)
-
-mymenu:addchild(el)
-game:ontimeout(function()
-    mymenu:open()
-end, 0)
-```
-
-```lua
--- Global event
-game:onnotify("mousemove", function(x, y)
-    print(x, y)
+game:onnotify("keydown", function(keynum)
+    print(keynum)
 end)
 ```
-
-# Commands
-
-| Name | Description |
-| --- | --- |
-| reloadmenus | Reloads all the ui scripts |
-| openluamenu | Opens a menu by its name |
-| closeluamenu | Closes a menu by its name |
 
 # Global functions
 
@@ -308,17 +55,7 @@ Global functions can be executed through the 'game' object
 
 | Name | Description |
 | --- | --- |
-| *menu* getmenu(*string* name) | Gets a menu by its name |
-| *table* getelement(*string* value, *string* attribute) | Gets the first element that matches the attribute value |
-| *table* getelements(*string* value, *string* attribute) | Gets all the elements that match the attribute value |
-| *uint64* gettime() | Returns the current time in milliseconds |
-| *menu* newmenu(*string* name) | Creates a new menu |
-| *menu* newmenuoverlay(*string* name, *string* menuname) | Creates a new menu overlay |
 | *void* executecommand(*string* command) | Executes a console command |
-| *void* luiopen(*string* name) | Opens a game's LUI menu |
-| *table* getmouseposition() | Gets the mouse positions (table with x, y fields) |
-| *void* openmenu(*string* name) | Opens a menu by its name |
-| *void* closemenu(*string* name) | Closes a menu by its name |
 | *listener* onframe(*function* callback) | Executes the callback every render frame |
 | *listener* ontimeout(*function* callback, int milliseconds) | Executes the callback after the specified amount of time |
 | *listener* oninterval(*function* callback, int milliseconds) | Executes the callback every time the specified amount of time passes |
@@ -330,32 +67,33 @@ Global functions can be executed through the 'game' object
 | *int* getdvarint(*string* name) | Gets a dvar as an integer |
 | *float* getdvarfloat(*string* name) | Gets a dvar a float |
 | *void* setdvar(*string* name, *string* value) | Sets a dvar value |
-| *void* playsound(*string* sound) | Plays a sound |
 | *table* getwindowsize() | Returns the game's window size |
 | *void* playmenuvideo(*string* video) | Sets the background cinematic for the main menu |
-| *mixed* call(*string* function, *mixed* args) | Calls a game's built-int LUI function |
+| *string* sharedget(*string* key) | Get a global key value |
+| *string* sharedset(*string* key, *string* value) | Set a global key value |
+| *void* sharedclear() | Clear global shared table |
+| *table* assetlist(*string* assetname) | Returns a table with the list of the assets of specified type |
+| *string* getweapondisplayname(*string* weapon) | Returns a weapon's display name |
+| *string* getloadedmod() | Get the current loaded mod |
+| *int* httpget(*string* url) | Create an http request, returns the request's id |
+| *int* httpgettofile(*string* url, *string* path) | Create an http request that will save data to a file, returns the request's id |
+| *string* sha(*string* data) | Returns calculated SHA1 hash for the provided data |
+| *string* environment() | Returns the git environment |
+| *string* binaryname() | Returns the current process' base name |
+| *string* relaunch() | Relaunches the process |
+| *bool* isdebugbuild() | Returns true if in debug build |
 
 # Player
 
 | Name | Attribute |
 | --- | --- |
 | *void* notify(*string* event, *(string|int)* ...args | Notifies the player entity in the GSC VM |
-| *vector* getorigin() | Gets the player's origin as a vector (x, y, z) |
-| *void* setorigin(*vector* origin) | Sets the player's origin |
-| *vector* getvelocity() | Gets the player's velocity |
-| *void* getvelocity(*vector* velocity) | Sets the player's velocity |
 
 Example:  
 ```lua
 -- [...]
 
 player:notify("my_event", "arg1")
-
--- [...]
-
-player:setvelocity(player:getvelocity() + vector:new(0, 0, 1000))
-
--- [...]
 ```
 
 # Interacting with the HKS VM
@@ -407,17 +145,6 @@ LUI.MenuBuilder.m_types_build["my_awesome_menu"] = mymenu
 Executing `lui_open my_awesome_menu` will open the menu.
 
 # Built-in function list
-
-It is also possible to call the game's built-in LUI functions.  
-Example:
-
-```lua
-game:playsound("h1_ui_menu_back")
--- or
-game:call("playsound", "h1_ui_menu_back")
--- the function names are not case sensitive so this is also valid:
-game:PlaySound("h1_ui_menu_back")
-```
 
 Here is a complete list of all the game's LUI functions grouped by category.  
 Note that the functions of the **Game** category only exist when in game
