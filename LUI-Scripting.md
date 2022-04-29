@@ -1,7 +1,7 @@
 # Introduction
 
 H2-Mod supports loading custom LUI scripts that can be used to modify the game's UI and menus.  
-You can find the game's decompiled LUI scripts [here](https://github.com/fedddddd/h2-dump/tree/main/ui/lui).  
+You can check out the game's decompiled LUI scripts [here](https://github.com/fedddddd/h2-dump/tree/main/ui/lui).  
 
 # File structure
 All scripts need to be placed in the `./ui_scripts` folder in your **Call of Duty Modern Warfare 2 Campaign Remastered** installation folder.  
@@ -62,4 +62,4 @@ LUI.MenuBuilder.m_types_build["my_awesome_menu"] = mymenu
 ```
 
 Executing `lui_open my_awesome_menu` will open the menu.  
-You can find more example scripts [here](https://github.com/fedddddd/h2-mod/tree/develop/data/ui_scripts)
+You can find more example scripts [here](https://github.com/fedddddd/h2-mod/tree/develop/data/ui_scripts).
