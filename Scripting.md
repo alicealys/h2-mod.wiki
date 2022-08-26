@@ -42,13 +42,8 @@ H2-Mod's scripting API includes features that are either not documented or don't
 You can 'hook' the game's entity damage function in order to modify the damage using the `game:onentitydamage` function:
 
 ```lua
--- When you (the player) get damaged the entity that actually gets damage 
--- first isn't the global `player` entity but the entity of number `1` and classname `scriptable`
-
-local scriptableplayer = game:getentbynum(1)
-
 game:onentitydamage(function(_self, inflictor, attacker, damage, mod, weapon, dir, hitloc)
-    if (_self == scriptableplayer) then
+    if (_self == player) then
         -- If the victim is you (the player) set the damage to 0
         return 0
     end
